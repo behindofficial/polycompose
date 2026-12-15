@@ -196,7 +196,10 @@ dependencies {
         include("com.twelvemonkeys.$module:$twelvemonkeys")
     }
 
-    errorprone("com.google.errorprone:error_prone_core:${dep("errorprone")}")
+    // Error Prone's javac plugin needs a JDK 21+ runtime; skip it on the Java 17 node
+    if (javaVersion != 17) {
+        errorprone("com.google.errorprone:error_prone_core:${dep("errorprone")}")
+    }
 }
 
 val composeBundle: Configuration = configurations.create("composeBundle") {

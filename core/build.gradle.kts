@@ -59,7 +59,7 @@ dependencies {
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:${dep("kotlinx_coroutines")}")
     testImplementation("com.ibm.icu:icu4j:${dep("icu4j")}")
 
-    errorprone("com.google.errorprone:error_prone_core:${dep("errorprone")}")
+    // Error Prone omitted: core targets Java 17 here and its javac plugin needs JDK 21+
 }
 
 // Java 17 bytecode so polycompose-core also loads on 1.20.4 (Java 17);
