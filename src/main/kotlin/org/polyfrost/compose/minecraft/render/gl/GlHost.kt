@@ -741,7 +741,7 @@ object GlHost {
                 buf.vertex(matrix, x1, y1, 0f).uv(x1 / fw, y1 / fh)
                 buf.vertex(matrix, x1, y0, 0f).uv(x1 / fw, y0 / fh)
             }
-            BufferUploader.drawWithShader(buf.build())
+            BufferUploader.drawWithShader(buf.end())
             *///?}
             RenderSystem.disableBlend()
             RenderSystem.defaultBlendFunc()

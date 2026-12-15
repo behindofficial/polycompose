@@ -1377,9 +1377,9 @@ internal object GlLiveArrays {
         buf.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
         for (i in b.colors.indices) {
             val o = i * 4
-            buf.vertex(b.verts[o], b.verts[o + 1], 0f).uv(b.verts[o + 2], b.verts[o + 3]).color(b.colors[i])
+            buf.vertex(b.verts[o].toDouble(), b.verts[o + 1].toDouble(), 0.0).uv(b.verts[o + 2], b.verts[o + 3]).color(b.colors[i])
         }
-        BufferUploader.drawWithShader(buf.build())
+        BufferUploader.drawWithShader(buf.end())
         *///?}
     }
 }
