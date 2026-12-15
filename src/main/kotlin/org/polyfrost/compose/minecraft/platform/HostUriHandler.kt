@@ -52,7 +52,7 @@ internal object HostUriHandler : UriHandler {
         //? if >= 1.21.1 {
         val show = { ConfirmLinkScreen.confirmLinkNow(parent, uri, false) }
         //?} else {
-        /*val show = { ConfirmLinkScreen.confirmLinkNow(Component.translatable("gui.link.warning"), uri.toString(), parent, false) }
+        /*val show = { ConfirmLinkScreen.confirmLinkNow(parent, uri.toString()) }
         *///?}
         val screen = parent as? ComposeScreen
         if (screen != null) screen.openCovered(show) else show()

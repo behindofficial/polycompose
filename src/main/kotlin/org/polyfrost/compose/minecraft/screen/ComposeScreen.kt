@@ -476,7 +476,7 @@ abstract class ComposeScreen(
             /*//~ if >= 26.1 'renderPanorama' -> 'extractPanorama'
             extractPanorama(ctx, tickDelta)
             *///?} else {
-            /*renderPanorama(tickDelta, 1.0f)
+            /*1.20.4: Screen has no panorama helper; the vanilla background is already drawn by the caller
             *///?}
         }
         //? if >= 1.21.8 {

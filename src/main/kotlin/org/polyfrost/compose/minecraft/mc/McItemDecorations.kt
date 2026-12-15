@@ -126,7 +126,7 @@ internal object McItemDecorations {
         //?} elif >= 1.21.1 {
         /*return player.cooldowns.getCooldownPercent(stack.item, mc.timer.getGameTimeDeltaPartialTick(true))
         *///?} else {
-        /*return player.cooldowns.getCooldownPercent(stack.item, (mc as MinecraftTimerAccessor).polycompose$timer().getGameTimeDeltaPartialTick(true))
+        /*return player.cooldowns.getCooldownPercent(stack.item, (mc as MinecraftTimerAccessor).`polycompose$timer`().getGameTimeDeltaPartialTick(true))
         *///?}
         //?} else
         //return 0f

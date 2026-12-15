@@ -638,7 +638,7 @@ internal object McItemAtlas {
         //? if >= 1.20.5 {
         return ItemStack.isSameItemSameComponents(a, b)
         //?} elif > 1.8.9 {
-        /*return ItemStack.matchesItem(a, b) && ItemStack.matchesNbt(a, b)
+        /*return a.item == b.item && a.tag == b.tag
         *///?} else
         //return ItemStack.matchesItem(a, b) && ItemStack.matchesNbt(a, b)
     }

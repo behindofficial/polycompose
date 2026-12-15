@@ -1368,7 +1368,8 @@ internal object GlLiveArrays {
         //? if >= 1.21.1 {
         val buf = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
         //?} else {
-        /*val buf = Tesselator.getInstance().getBuilder().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
+        /*val buf = Tesselator.getInstance().getBuilder()
+        buf.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
         *///?}
         for (i in b.colors.indices) {
             val o = i * 4

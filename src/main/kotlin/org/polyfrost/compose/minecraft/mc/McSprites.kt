@@ -160,7 +160,7 @@ object McSprites {
             /*val effect = BuiltInRegistries.MOB_EFFECT.getHolder(key).orElse(null) ?: return null
             Minecraft.getInstance().mobEffectTextures.get(effect)
             *///?} else {
-            /*val effect = BuiltInRegistries.MOB_EFFECT.getOptional(key) ?: return null
+            /*val effect = BuiltInRegistries.MOB_EFFECT.getOptional(key).orElse(null) ?: return null
             Minecraft.getInstance().mobEffectTextures.get(effect)
             *///?}
         }.getOrNull() ?: return null

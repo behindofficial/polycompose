@@ -210,7 +210,7 @@ private fun partialTick(): Float {
     //?} elif >= 1.21.1 {
     /*return Minecraft.getInstance().timer.getGameTimeDeltaPartialTick(false)
     *///?} elif > 1.8.9 {
-    /*return (Minecraft.getInstance() as MinecraftTimerAccessor).polycompose$timer().getGameTimeDeltaPartialTick(false)
+    /*return (Minecraft.getInstance() as MinecraftTimerAccessor).`polycompose$timer`().getGameTimeDeltaPartialTick(false)
     *///?} else
     //return 1f
 }
