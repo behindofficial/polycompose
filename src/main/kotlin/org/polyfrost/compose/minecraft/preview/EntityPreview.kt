@@ -12,6 +12,8 @@ import java.util.UUID
 import net.minecraft.client.Minecraft
 //? if > 1.8.9 && < 1.21.1
 import org.polyfrost.compose.minecraft.mixin.render.MinecraftTimerAccessor
+//? if > 1.8.9 && < 1.21.1
+import org.polyfrost.compose.minecraft.mixin.render.TimerPartialTickAccessor
 
 //? if > 1.8.9 {
 import com.mojang.blaze3d.platform.Lighting
@@ -210,7 +212,7 @@ private fun partialTick(): Float {
     //?} elif >= 1.21.1 {
     /*return Minecraft.getInstance().timer.getGameTimeDeltaPartialTick(false)
     *///?} elif > 1.8.9 {
-    /*return (Minecraft.getInstance() as MinecraftTimerAccessor).`polycompose$timer`().getGameTimeDeltaPartialTick(false)
+    /*return (((Minecraft.getInstance() as MinecraftTimerAccessor).`polycompose$timer`()) as TimerPartialTickAccessor).`polycompose$partialTick`()
     *///?} else
     //return 1f
 }

@@ -69,6 +69,8 @@ public class PolyComposeMixinPlugin implements IMixinConfigPlugin {
         //mixins.add("profile.KeyMappingAccessor");
         //? if > 1.8.9 && < 1.21.1
         //mixins.add("render.MinecraftTimerAccessor");
+        //? if > 1.8.9 && < 1.21.1
+        //mixins.add("render.TimerPartialTickAccessor");
         //? if = 1.8.9
         //mixins.add("render.HttpTextureAccessor");
         //? if >= 1.21.10

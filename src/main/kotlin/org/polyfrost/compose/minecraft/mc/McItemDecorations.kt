@@ -14,6 +14,8 @@ import org.polyfrost.compose.render.RenderContext
 import net.minecraft.client.Minecraft
 //? if > 1.8.9 && < 1.21.1
 import org.polyfrost.compose.minecraft.mixin.render.MinecraftTimerAccessor
+//? if > 1.8.9 && < 1.21.1
+import org.polyfrost.compose.minecraft.mixin.render.TimerPartialTickAccessor
 
 internal object McItemDecorations {
     private const val ITEM = 16f
@@ -126,7 +128,7 @@ internal object McItemDecorations {
         //?} elif >= 1.21.1 {
         /*return player.cooldowns.getCooldownPercent(stack.item, mc.timer.getGameTimeDeltaPartialTick(true))
         *///?} else {
-        /*return player.cooldowns.getCooldownPercent(stack.item, (mc as MinecraftTimerAccessor).`polycompose$timer`().getGameTimeDeltaPartialTick(true))
+        /*return player.cooldowns.getCooldownPercent(stack.item, ((mc as MinecraftTimerAccessor).`polycompose$timer`() as TimerPartialTickAccessor).`polycompose$partialTick`())
         *///?}
         //?} else
         //return 0f

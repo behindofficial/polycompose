@@ -717,10 +717,6 @@ object GlHost {
             val fh = h.toFloat()
             //? if >= 1.21.1 {
             val buf = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX)
-            //?} else {
-            /*val buf = Tesselator.getInstance().getBuilder()
-            buf.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX)
-            *///?}
             for (i in 0 until runs) {
                 val x0 = r[i * 4].toFloat()
                 val y0 = r[i * 4 + 1].toFloat()
@@ -732,6 +728,21 @@ object GlHost {
                 buf.addVertex(matrix, x1, y0, 0f).setUv(x1 / fw, y0 / fh)
             }
             BufferUploader.drawWithShader(buf.buildOrThrow())
+            //?} else {
+            /*val buf = Tesselator.getInstance().getBuilder()
+            buf.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX)
+            for (i in 0 until runs) {
+                val x0 = r[i * 4].toFloat()
+                val y0 = r[i * 4 + 1].toFloat()
+                val x1 = r[i * 4 + 2].toFloat()
+                val y1 = r[i * 4 + 3].toFloat()
+                buf.vertex(matrix, x0, y0, 0f).uv(x0 / fw, y0 / fh)
+                buf.vertex(matrix, x0, y1, 0f).uv(x0 / fw, y1 / fh)
+                buf.vertex(matrix, x1, y1, 0f).uv(x1 / fw, y1 / fh)
+                buf.vertex(matrix, x1, y0, 0f).uv(x1 / fw, y0 / fh)
+            }
+            BufferUploader.drawWithShader(buf.build())
+            *///?}
             RenderSystem.disableBlend()
             RenderSystem.defaultBlendFunc()
             } finally {
