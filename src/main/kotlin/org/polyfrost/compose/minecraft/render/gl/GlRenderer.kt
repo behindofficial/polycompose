@@ -1322,8 +1322,13 @@ internal object GlLiveArrays {
         val bottom = if (topDown) 0f else h.toFloat()
         RenderSystem.setProjectionMatrix(Matrix4f().setOrtho(0f, w.toFloat(), bottom, h - bottom, -1f, 1f), VertexSorting.ORTHOGRAPHIC_Z)
         val modelView = RenderSystem.getModelViewStack()
+        //? if >= 1.21.1 {
         modelView.pushMatrix()
         modelView.identity()
+        //?} else {
+        /*modelView.pushPose()
+        modelView.last().pose().identity()
+        *///?}
         RenderSystem.applyModelViewMatrix()
         RenderSystem.disableCull()
         RenderSystem.disableDepthTest()
@@ -1344,7 +1349,11 @@ internal object GlLiveArrays {
             RenderSystem.disableBlend()
             RenderSystem.enableDepthTest()
             RenderSystem.enableCull()
+            //? if >= 1.21.1 {
             modelView.popMatrix()
+            //?} else {
+            /*modelView.popPose()
+            *///?}
             RenderSystem.applyModelViewMatrix()
             RenderSystem.restoreProjectionMatrix()
         }
@@ -1356,7 +1365,11 @@ internal object GlLiveArrays {
         val src = if (b.premultiplied) GlStateManager.SourceFactor.ONE else GlStateManager.SourceFactor.SRC_ALPHA
         RenderSystem.blendFuncSeparate(src, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA)
         RenderSystem.setShaderTexture(0, GlTextures.id(b.texture))
+        //? if >= 1.21.1 {
         val buf = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
+        //?} else {
+        /*val buf = Tesselator.getInstance().getBuilder().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
+        *///?}
         for (i in b.colors.indices) {
             val o = i * 4
             buf.addVertex(b.verts[o], b.verts[o + 1], 0f).setUv(b.verts[o + 2], b.verts[o + 3]).setColor(b.colors[i])

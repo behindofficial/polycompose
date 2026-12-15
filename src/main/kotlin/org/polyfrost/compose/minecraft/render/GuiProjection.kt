@@ -17,7 +17,11 @@ inline fun withGuiProjection(guiWidth: Int, guiHeight: Int, render: () -> Unit) 
     //? if > 1.8.9 {
     RenderSystem.backupProjectionMatrix()
     val modelView = RenderSystem.getModelViewStack()
+    //? if >= 1.21.1 {
     modelView.pushMatrix()
+    //?} else {
+    /*modelView.pushPose()
+    *///?}
     try {
         val projection = Matrix4f().setOrtho(
             0f,
@@ -28,11 +32,19 @@ inline fun withGuiProjection(guiWidth: Int, guiHeight: Int, render: () -> Unit) 
             21000f,
         )
         RenderSystem.setProjectionMatrix(projection, VertexSorting.ORTHOGRAPHIC_Z)
+        //? if >= 1.21.1 {
         modelView.translation(0f, 0f, -11000f)
+        //?} else {
+        /*modelView.translate(0f, 0f, -11000f)
+        *///?}
         RenderSystem.applyModelViewMatrix()
         render()
     } finally {
+        //? if >= 1.21.1 {
         modelView.popMatrix()
+        //?} else {
+        /*modelView.popPose()
+        *///?}
         RenderSystem.applyModelViewMatrix()
         RenderSystem.restoreProjectionMatrix()
     }

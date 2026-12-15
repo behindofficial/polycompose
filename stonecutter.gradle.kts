@@ -42,6 +42,11 @@ stonecutter parameters {
             )
         }
 
+        // ResourceLocation.fromNamespaceAndPath only exists from 1.21.2; older versions use the constructor
+        string(eval(current.version, "< 1.21.2", "> 1.8.9")) {
+            replace("Identifier.fromNamespaceAndPath(", "Identifier(")
+        }
+
         string(eval(current.version, "= 1.8.9")) {
             replace(
                 "import net.minecraft.resources.Identifier\n",

@@ -635,9 +635,11 @@ internal object McItemAtlas {
     }
 
     private fun sameVariant(a: ItemStack, b: ItemStack): Boolean {
-        //? if > 1.8.9 {
+        //? if >= 1.20.5 {
         return ItemStack.isSameItemSameComponents(a, b)
-        //?} else
+        //?} elif > 1.8.9 {
+        /*return ItemStack.matchesItem(a, b) && ItemStack.matchesNbt(a, b)
+        *///?} else
         //return ItemStack.matchesItem(a, b) && ItemStack.matchesNbt(a, b)
     }
 
@@ -808,21 +810,29 @@ internal object McItemAtlas {
         /*val renderer = client.itemRenderer
         val resolvedModel = renderer.getModel(stack, client.level, client.player, 0)
         val guiModel = when {
+            //? if >= 1.21.2 {
             stack.`is`(Items.TRIDENT) -> renderer.itemModelShaper.modelManager.getModel(
                 ModelResourceLocation.inventory(Identifier.withDefaultNamespace("trident")),
             )
             stack.`is`(Items.SPYGLASS) -> renderer.itemModelShaper.modelManager.getModel(
                 ModelResourceLocation.inventory(Identifier.withDefaultNamespace("spyglass")),
             )
+            //?} else {
+            /*stack.`is`(Items.TRIDENT) -> renderer.itemModelShaper.modelManager.getModel(
+                ModelResourceLocation(Identifier("minecraft", "trident"), "inventory"),
+            )
+            stack.`is`(Items.SPYGLASS) -> renderer.itemModelShaper.modelManager.getModel(
+                ModelResourceLocation(Identifier("minecraft", "spyglass"), "inventory"),
+            )
+            *///?}
             else -> resolvedModel
         }
         entry.resolvedGuiModel = guiModel
-        //~ if >= 1.21.1 'useBlockLight()' -> 'usesBlockLight()'
         entry.resolvedUsesBlockLight = resolvedModel.usesBlockLight()
         var animated = stack.hasFoil()
         var tinted = false
         val special = guiModel.isCustomRenderer
-        //~ if >= 1.20.5 'stack.nbt?.hashCode() ?: 0' -> 'stack.components.hashCode()'
+        //~ if >= 1.20.5 'stack.tag?.hashCode() ?: 0' -> 'stack.components.hashCode()'
         if (special) scratch.int(stack.components.hashCode())
         scratch.ref(guiModel)
         val random = entry.resolutionRandom
@@ -854,11 +864,10 @@ internal object McItemAtlas {
             quadCount++
         }
         scratch.int(quadCount)
-        //~ if >= 1.20.5 'stack.nbt?.hashCode() ?: 0' -> 'stack.components.hashCode()'
+        //~ if >= 1.20.5 'stack.tag?.hashCode() ?: 0' -> 'stack.components.hashCode()'
         if (tinted) scratch.int(stack.components.hashCode())
         scratch.ref(guiModel.transforms.getTransform(ItemDisplayContext.GUI))
         scratch.ref(ItemBlockRenderTypes.getRenderType(stack, true))
-        //~ if >= 1.21.1 'useBlockLight()' -> 'usesBlockLight()'
         scratch.int(if (resolvedModel.usesBlockLight()) 1 else 0)
         *///?} else {
         /*val guiModel = client.itemRenderer.modelShaper.getModel(stack)

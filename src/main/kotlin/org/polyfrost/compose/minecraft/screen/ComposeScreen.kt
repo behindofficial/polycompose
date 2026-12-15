@@ -472,9 +472,11 @@ abstract class ComposeScreen(
         if (client.level == null && drawsPanorama()) {
             //? if >= 26.4 {
             extractPanorama(ctx)
-            //?} else {
+            //?} elif >= 1.21.1 {
             /*//~ if >= 26.1 'renderPanorama' -> 'extractPanorama'
             extractPanorama(ctx, tickDelta)
+            *///?} else {
+            /*renderPanorama(tickDelta, 1.0f)
             *///?}
         }
         //? if >= 1.21.8 {

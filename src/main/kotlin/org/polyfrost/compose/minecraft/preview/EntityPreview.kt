@@ -10,6 +10,8 @@ import androidx.compose.ui.unit.dp
 import com.mojang.blaze3d.pipeline.RenderTarget
 import java.util.UUID
 import net.minecraft.client.Minecraft
+//? if > 1.8.9 && < 1.21.1
+import org.polyfrost.compose.minecraft.mixin.render.MinecraftTimerAccessor
 
 //? if > 1.8.9 {
 import com.mojang.blaze3d.platform.Lighting
@@ -205,8 +207,10 @@ private fun findPlayer(id: UUID?): LivingEntity? {
 private fun partialTick(): Float {
     //? if >= 1.21.4 {
     return Minecraft.getInstance().deltaTracker.getGameTimeDeltaPartialTick(false)
-    //?} elif > 1.8.9 {
+    //?} elif >= 1.21.1 {
     /*return Minecraft.getInstance().timer.getGameTimeDeltaPartialTick(false)
+    *///?} elif > 1.8.9 {
+    /*return (Minecraft.getInstance() as MinecraftTimerAccessor).polycompose$timer().getGameTimeDeltaPartialTick(false)
     *///?} else
     //return 1f
 }

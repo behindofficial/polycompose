@@ -219,14 +219,23 @@ class PolyOffscreen(width: Int, height: Int) : AutoCloseable {
 
         //? if >= 26.2 || < 1.21.10 {
         val modelView = RenderSystem.getModelViewStack()
+        //? if >= 1.21.1 {
         modelView.pushMatrix()
         modelView.identity()
+        //?} else {
+        /*modelView.pushPose()
+        modelView.last().pose().identity()
+        *///?}
         //? }
         try {
             draw()
         } finally {
             //? if >= 26.2 || < 1.21.10 {
+            //? if >= 1.21.1 {
             modelView.popMatrix()
+            //?} else {
+            /*modelView.popPose()
+            *///?}
             //? }
             //? if < 26.3 {
             /*RenderSystem.outputColorTextureOverride = previousColorOverride

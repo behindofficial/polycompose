@@ -7,6 +7,8 @@ import org.apache.logging.log4j.LogManager
 
 //? if > 1.8.9 {
 import net.minecraft.client.gui.screens.ConfirmLinkScreen
+//? if < 1.21.1
+//import net.minecraft.network.chat.Component
 import org.polyfrost.compose.minecraft.screen.ComposeScreen
 //?} else {
 /*import java.awt.Desktop
@@ -47,7 +49,11 @@ internal object HostUriHandler : UriHandler {
     private fun open(uri: URI) {
         //? if > 1.8.9 {
         val parent = McScreens.current() ?: return
+        //? if >= 1.21.1 {
         val show = { ConfirmLinkScreen.confirmLinkNow(parent, uri, false) }
+        //?} else {
+        /*val show = { ConfirmLinkScreen.confirmLinkNow(Component.translatable("gui.link.warning"), uri.toString(), parent, false) }
+        *///?}
         val screen = parent as? ComposeScreen
         if (screen != null) screen.openCovered(show) else show()
         //?} else {

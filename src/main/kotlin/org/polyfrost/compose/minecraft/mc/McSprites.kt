@@ -156,8 +156,11 @@ object McSprites {
             val key = Identifier.fromNamespaceAndPath(McResources.namespace(id), McResources.path(id))
             //? if >= 1.21.11 {
             Minecraft.getInstance().atlasManager.getAtlasOrThrow(AtlasIds.GUI).getSprite(key.withPrefix("mob_effect/"))
-            //?} else {
+            //?} elif >= 1.21.1 {
             /*val effect = BuiltInRegistries.MOB_EFFECT.getHolder(key).orElse(null) ?: return null
+            Minecraft.getInstance().mobEffectTextures.get(effect)
+            *///?} else {
+            /*val effect = BuiltInRegistries.MOB_EFFECT.getOptional(key) ?: return null
             Minecraft.getInstance().mobEffectTextures.get(effect)
             *///?}
         }.getOrNull() ?: return null

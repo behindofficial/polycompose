@@ -231,10 +231,13 @@ internal object McResourceFont {
     }
 
     private fun fontOptions(): Int {
-        //? if > 1.8.9 {
+        //? if >= 1.21.1 {
         val options = Minecraft.getInstance().options
         return (if (options.forceUnicodeFont().get()) OPTION_UNIFORM else 0) or (if (options.japaneseGlyphVariants().get()) OPTION_JP else 0)
-        //?} else {
+        //?} elif > 1.8.9 {
+        /*val options = Minecraft.getInstance().options
+        return if (options.forceUnicodeFont().get()) OPTION_UNIFORM else 0
+        *///?} else {
         /*return if (Minecraft.getInstance().font?.unicode == true) OPTION_UNIFORM else 0
         *///?}
     }
