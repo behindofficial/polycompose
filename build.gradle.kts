@@ -27,6 +27,7 @@ plugins {
     id("ploceus") version "1.17.4" apply false
     id("me.modmuss50.mod-publish-plugin")
     id("dev.detekt")
+    id("net.ltgt.errorprone")
     checkstyle
 }
 
@@ -128,11 +129,6 @@ val javaVersion = when {
     else -> 21
 }
 
-// Error Prone's javac plugin needs a JDK 21+ runtime; only apply it off the Java 17 node
-if (javaVersion != 17) {
-    pluginManager.apply("net.ltgt.errorprone")
-}
-
 configure<KotlinJvmExtension> {
     jvmToolchain(javaVersion)
 }
@@ -200,10 +196,7 @@ dependencies {
         include("com.twelvemonkeys.$module:$twelvemonkeys")
     }
 
-    // Error Prone's javac plugin needs a JDK 21+ runtime; skip it on the Java 17 node
-    if (javaVersion != 17) {
-        errorprone("com.google.errorprone:error_prone_core:${dep("errorprone")}")
-    }
+    errorprone("com.google.errorprone:error_prone_core:${dep("errorprone")}")
 }
 
 val composeBundle: Configuration = configurations.create("composeBundle") {
@@ -314,11 +307,16 @@ loomx.modJar.configure {
 
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:all,-serial,-classfile,-processing", "-Werror"))
-    // Error Prone needs a JDK 21+ javac; the 1.20.4 node compiles with a Java 17 toolchain
+    // Error Prone needs a JDK 21+ javac; the 1.20.4 node compiles with a Java 17 toolchain,
+    // so its checks (and the -Xplugin compiler arg the plugin adds) are dropped there.
     if (javaVersion != 17) {
         options.errorprone {
             disableAllChecks = true
             error("UnnecessarilyFullyQualified")
+        }
+    } else {
+        doFirst {
+            options.compilerArgs.removeAll { it.startsWith("-Xplugin:ErrorProne") }
         }
     }
     val sourceSetName = sourceSets.find { it.compileJavaTaskName == name }!!.name
