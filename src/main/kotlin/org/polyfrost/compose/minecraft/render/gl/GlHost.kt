@@ -107,7 +107,7 @@ object GlHost {
         get() = GpuBackend.isVulkanMod
 
     @JvmField
-    //? if = 1.21.1 {
+    //? if > 1.8.9 && < 1.21.8 {
     /*val vanillaPipeline = isVulkanModInstalled
     *///?} else
     val vanillaPipeline = false
@@ -563,7 +563,7 @@ object GlHost {
         fbo: Int, w: Int, h: Int, cached: GlRenderer?, spare: GlRenderer?, kept: Boolean, vbo: GlProgram.Vbo?, draw: (RenderContext) -> Unit,
         state: StoredGLState = gl,
     ): GlRenderer? {
-        //? if = 1.21.1 {
+        //? if > 1.8.9 && < 1.21.8 {
         /*if (vanillaPipeline) {
             val renderer = cached ?: reuse(spare, w, h).also { record(it, draw) }
             client.mainRenderTarget.bindWrite(true)
@@ -645,7 +645,7 @@ object GlHost {
 
         //? if > 1.8.9 {
         fun blit(guiGraphics: GuiGraphicsExtractor) {
-            //? if = 1.21.1 {
+            //? if > 1.8.9 && < 1.21.8 {
             /*if (vanillaPipeline) {
                 val vanillaFrame = frame ?: return
                 guiGraphics.flush()
@@ -811,7 +811,7 @@ object GlHost {
         }
 
         fun draw(draw: (RenderContext, RenderContext?) -> Unit): Boolean {
-            //? if = 1.21.1 {
+            //? if > 1.8.9 && < 1.21.8 {
             /*if (vanillaPipeline) {
                 frame = runCatching { GlRenderer().also { draw(RenderContext(it), null) } }
                     .onFailure { HostErrors.warn("GlHost.drawHudGl() error", it) }

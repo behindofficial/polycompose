@@ -21,7 +21,7 @@ import com.mojang.blaze3d.systems.RenderSystem
 /*import com.mojang.renderpearl.backend.opengl.GlDevice
 *///?}
 
-//? if = 1.21.1 {
+//? if > 1.8.9 && < 1.21.8 {
 /*import net.minecraft.client.Minecraft
 import org.polyfrost.compose.minecraft.render.gl.GlHost
 *///?}
@@ -87,14 +87,14 @@ object RenderTargetFbo {
 
     //? if < 1.21.5 {
     /*fun saveBoundTarget() = IntArray(5).also {
-        //? if = 1.21.1
+        //? if > 1.8.9 && < 1.21.8
         //if (GlHost.vanillaPipeline) return@also
         GL11.glGetIntegerv(GL11.GL_VIEWPORT, it)
         it[4] = GlFbo.binding(GL30.GL_FRAMEBUFFER)
     }
 
     fun restoreBoundTarget(s: IntArray) {
-        //? if = 1.21.1
+        //? if > 1.8.9 && < 1.21.8
         //if (GlHost.vanillaPipeline) return Minecraft.getInstance().mainRenderTarget.bindWrite(true)
         //? if > 1.8.9 {
         GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, s[4])

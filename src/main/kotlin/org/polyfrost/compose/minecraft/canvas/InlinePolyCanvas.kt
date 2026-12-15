@@ -20,7 +20,7 @@ import org.polyfrost.compose.minecraft.render.gl.GlRenderer
 import org.polyfrost.compose.minecraft.render.gl.StoredGLState
 *///?}
 
-//? if = 1.21.1 {
+//? if > 1.8.9 && < 1.21.8 {
 /*import com.mojang.blaze3d.pipeline.RenderTarget
 import com.mojang.blaze3d.platform.GlStateManager
 import com.mojang.blaze3d.systems.RenderSystem
