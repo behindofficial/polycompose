@@ -462,7 +462,7 @@ public object PolyGlyphPage {
     @JvmStatic
     public fun fallback(cp: Int, next: Int): Face? {
         val r = rasterizer ?: return null
-        if (Character.isEmojiPresentation(cp) || (next == EMOJI_VARIATION && Character.isEmoji(cp))) {
+        if (EmojiSupport.isEmojiPresentation(cp) || (next == EMOJI_VARIATION && EmojiSupport.isEmoji(cp))) {
             r.emoji()?.let { if (it.glyph(cp) != 0) return it }
         }
         return r.face(PolyTessellator.FALLBACK_FONT)

@@ -1,5 +1,7 @@
 package org.polyfrost.compose.minecraft.mixin.fixes;
 
+import com.ibm.icu.lang.UCharacter;
+import com.ibm.icu.lang.UProperty;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import org.spongepowered.asm.mixin.Mixin;
@@ -32,7 +34,7 @@ public class Mixin_ComposeStringHelpers {
 
     @WrapMethod(method = "canBeEmojiOrPictographic")
     private static boolean polycompose$canBeEmojiOrPictographic(String text, Operation<Boolean> original) {
-        return text.codePoints().anyMatch(cp -> Character.isEmoji(cp) || Character.isExtendedPictographic(cp) || cp == 0xFE0F);
+        return text.codePoints().anyMatch(cp -> UCharacter.hasBinaryProperty(cp, UProperty.EMOJI) || UCharacter.hasBinaryProperty(cp, UProperty.EXTENDED_PICTOGRAPHIC) || cp == 0xFE0F);
     }
 
     @WrapMethod(method = "findNextNonWhitespaceSymbolsSubsequenceStartOffset")

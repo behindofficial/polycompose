@@ -1204,7 +1204,7 @@ public abstract class PolyTessellator : PolyRenderer {
     }
 
     private fun fallbackFace(r: PolyGlyphPage.Rasterizer, cp: Int, next: Int): PolyGlyphPage.Face? {
-        if (Character.isEmojiPresentation(cp) || (next == PolyGlyphPage.EMOJI_VARIATION && Character.isEmoji(cp))) {
+        if (EmojiSupport.isEmojiPresentation(cp) || (next == PolyGlyphPage.EMOJI_VARIATION && EmojiSupport.isEmoji(cp))) {
             r.emoji()?.let { if (it.glyph(cp) != 0) return it }
         }
         return face(r, FALLBACK_FONT)

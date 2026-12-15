@@ -61,6 +61,7 @@ import com.ibm.icu.lang.UCharacter
 import com.ibm.icu.text.ArabicShaping
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.compose.mc.McGlyphs
+import org.polyfrost.compose.render.EmojiSupport
 import org.polyfrost.compose.render.FontManager
 import org.polyfrost.compose.render.BlurPlacement
 import org.polyfrost.compose.render.FilterQuality
@@ -1562,8 +1563,8 @@ internal class PolyParagraph(private val intr: PolyIntrinsics, maxLines: Int, ov
             if (sequence != 0L) return sequence.toInt()
         }
         val next = if (after < str.length) str.codePointAt(after) else 0
-        if (next == PolyGlyphPage.EMOJI_VARIATION && Character.isEmoji(cp)) return after + Character.charCount(next)
-        return if (Character.isEmojiPresentation(cp)) after else -1
+        if (next == PolyGlyphPage.EMOJI_VARIATION && EmojiSupport.isEmoji(cp)) return after + Character.charCount(next)
+        return if (EmojiSupport.isEmojiPresentation(cp)) after else -1
     }
 
     private fun emboldenPass(r: PolyRenderer, run: TextRun, str: String, x: Float, baseline: Float, color: Int, tracking: Float, skew: Float) {
