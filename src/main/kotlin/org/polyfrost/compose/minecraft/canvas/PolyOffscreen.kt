@@ -260,8 +260,13 @@ class PolyOffscreen(width: Int, height: Int) : AutoCloseable {
         val ortho = Matrix4f().setOrtho(0f, rt.width.toFloat(), rt.height.toFloat(), 0f, -1000f, 1000f)
         RenderSystem.backupProjectionMatrix()
         val modelView = RenderSystem.getModelViewStack()
+        //? if >= 1.21.1 {
         modelView.pushMatrix()
         modelView.identity()
+        //?} else {
+        /*modelView.pushPose()
+        modelView.last().pose().identity()
+        *///?}
         RenderSystem.setProjectionMatrix(ortho, VertexSorting.ORTHOGRAPHIC_Z)
         RenderSystem.applyModelViewMatrix()
         GuiTargetRedirect.target = rt
@@ -270,7 +275,11 @@ class PolyOffscreen(width: Int, height: Int) : AutoCloseable {
             draw()
         } finally {
             GuiTargetRedirect.target = previousTarget
+            //? if >= 1.21.1 {
             modelView.popMatrix()
+            //?} else {
+            /*modelView.popPose()
+            *///?}
             RenderSystem.applyModelViewMatrix()
             RenderSystem.restoreProjectionMatrix()
             RenderTargetFbo.restoreBoundTarget(bound)
