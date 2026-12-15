@@ -1,7 +1,6 @@
 @file:OptIn(ExperimentalAbiValidation::class)
 
 import dev.detekt.gradle.Detekt
-import net.ltgt.gradle.errorprone.errorprone
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
@@ -13,7 +12,6 @@ plugins {
     kotlin("jvm")
     kotlin("plugin.compose")
     id("dev.detekt")
-    id("net.ltgt.errorprone")
     checkstyle
 }
 
@@ -59,7 +57,7 @@ dependencies {
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:${dep("kotlinx_coroutines")}")
     testImplementation("com.ibm.icu:icu4j:${dep("icu4j")}")
 
-    errorprone("com.google.errorprone:error_prone_core:${dep("errorprone")}")
+    // Error Prone removed: its javac plugin needs a JDK 21+ runtime, breaking the Java 17 toolchain
 }
 
 // Java 17 bytecode so polycompose-core also loads on 1.20.4 (Java 17);
@@ -110,11 +108,7 @@ tasks.named<KotlinCompile>("compileTestKotlin") {
 
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:all,-serial,-classfile,-processing", "-Werror"))
-    // Error Prone needs a JDK 21+ javac; core compiles with a Java 17 toolchain for 1.20.4,
-    // so strip its compiler plugin arg (the plugin itself stays applied for the DSL accessors)
-    doFirst {
-        options.compilerArgs.removeAll { it.startsWith("-Xplugin:ErrorProne") }
-    }
+    // Error Prone removed (see dependencies): its javac plugin breaks the Java 17 toolchain
 }
 
 tasks.withType<Javadoc>().configureEach {

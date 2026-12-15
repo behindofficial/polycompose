@@ -8,7 +8,6 @@ import net.fabricmc.loom.api.LoomGradleExtensionAPI
 import net.fabricmc.loom.api.fabricapi.FabricApiExtension
 import net.fabricmc.loom.build.nesting.NestableJarGenerationTask
 import net.fabricmc.loom.task.NestJarsAction
-import net.ltgt.gradle.errorprone.errorprone
 import net.ornithemc.ploceus.api.PloceusGradleExtensionApi
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmExtension
@@ -27,7 +26,6 @@ plugins {
     id("ploceus") version "1.17.4" apply false
     id("me.modmuss50.mod-publish-plugin")
     id("dev.detekt")
-    id("net.ltgt.errorprone")
     checkstyle
 }
 
@@ -196,7 +194,7 @@ dependencies {
         include("com.twelvemonkeys.$module:$twelvemonkeys")
     }
 
-    errorprone("com.google.errorprone:error_prone_core:${dep("errorprone")}")
+    // Error Prone removed: its javac plugin needs a JDK 21+ runtime, breaking the Java 17 (1.20.4) toolchain
 }
 
 val composeBundle: Configuration = configurations.create("composeBundle") {
@@ -307,18 +305,7 @@ loomx.modJar.configure {
 
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:all,-serial,-classfile,-processing", "-Werror"))
-    // Error Prone needs a JDK 21+ javac; the 1.20.4 node compiles with a Java 17 toolchain,
-    // so its checks (and the -Xplugin compiler arg the plugin adds) are dropped there.
-    if (javaVersion != 17) {
-        options.errorprone {
-            disableAllChecks = true
-            error("UnnecessarilyFullyQualified")
-        }
-    } else {
-        doFirst {
-            options.compilerArgs.removeAll { it.startsWith("-Xplugin:ErrorProne") }
-        }
-    }
+    // Error Prone removed (see dependencies): its javac plugin breaks the Java 17 toolchain
     val sourceSetName = sourceSets.find { it.compileJavaTaskName == name }!!.name
     finalizedBy("checkstyle${sourceSetName.capitalize()}")
 }
