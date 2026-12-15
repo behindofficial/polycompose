@@ -589,7 +589,7 @@ class GlRenderer private constructor(
         }
     }
 
-    //? if = 1.21.1 {
+    //? if > 1.8.9 && < 1.21.8 {
     /*fun drawVanilla(w: Int, h: Int, topDown: Boolean) {
         flush()
         val segs = ownSegments()
