@@ -27,7 +27,6 @@ plugins {
     id("ploceus") version "1.17.4" apply false
     id("me.modmuss50.mod-publish-plugin")
     id("dev.detekt")
-    id("net.ltgt.errorprone")
     checkstyle
 }
 
@@ -127,6 +126,11 @@ val javaVersion = when {
     isOrnithe || stonecutter.eval(mcVersion, ">= 26.1") -> 25
     stonecutter.eval(mcVersion, "< 1.21.1") -> 17
     else -> 21
+}
+
+// Error Prone's javac plugin needs a JDK 21+ runtime; only apply it off the Java 17 node
+if (javaVersion != 17) {
+    pluginManager.apply("net.ltgt.errorprone")
 }
 
 configure<KotlinJvmExtension> {

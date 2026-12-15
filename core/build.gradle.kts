@@ -13,7 +13,6 @@ plugins {
     kotlin("jvm")
     kotlin("plugin.compose")
     id("dev.detekt")
-    id("net.ltgt.errorprone")
     checkstyle
 }
 
